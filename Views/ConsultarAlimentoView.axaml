@@ -9,5 +9,27 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ErciBell.Views.ConsultarAlimentoView"
              x:DataType="viewModels:ConsultarAlimentoViewModel">
-    <TextBlock Text="Consultar alimento" />
+    
+    <ListBox ItemsSource="{Binding ListaAlimentos}"
+             SelectedItem="{Binding SelectedAlimento}">
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+                <Border BorderBrush="White" BorderThickness="1" 
+                        CornerRadius="4" Padding="4">
+                    <StackPanel>
+                        <!-- Imagen -->
+                        <asyncImageLoader:AdvancedImage Width="80" Height="80"
+                                                        Source="{Binding Id, StringFormat='http://192.168.29.12:11081/webhook/img?uidproducto={0}'}"/>
+                        <StackPanel>
+                            <!-- Poner los datos del componente/producto con su imagen -->
+                            <TextBlock Text="{Binding Codigo}"></TextBlock>
+                            <TextBlock Text="{Binding Nombre}"></TextBlock>
+                            <TextBlock Text="{Binding PrecioVenta}"></TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+    
 </UserControl>
