@@ -10,7 +10,6 @@ public partial class MainViewModel : ViewModelBase
     public MainViewModel()
     {
         NavigationService.ListaVistas.Add(new BienvenidaViewModel(NavigationService));
-        NavigationService.ListaVistas.Add(new ConsultarAlimentoViewModel(NavigationService));
         NavigationService.ListaVistas.Add(new CrearCategoriaViewModel(NavigationService));
         NavigationService.ListaVistas.Add(new CrearMenuViewModel(NavigationService));
         NavigationService.ListaVistas.Add(new CrearAlimentoViewModel(NavigationService));

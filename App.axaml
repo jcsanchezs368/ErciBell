@@ -13,7 +13,6 @@
     </Application.DataTemplates>
 
     <Application.Styles>
-        <FluentTheme />
         <suki:SukiTheme ThemeColor="Blue" />
         <dialogHostAvalonia:DialogHostStyles />
         <StyleInclude Source="avares://AsyncImageLoader.Avalonia/AdvancedImage.axaml"/>
