@@ -2,7 +2,75 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:ErciBell.ViewModels"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ErciBell.Views.CrearAlimentoView">
-    <TextBlock Text="Crear Alimento" />
+             x:Class="ErciBell.Views.CrearAlimentoView"
+             x:DataType="viewModels:CrearAlimentoViewModel">
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill"/>
+    </UserControl.Background>
+    
+    <StackPanel Spacing="10" Margin="20">
+        
+        <TextBlock Text="Insertar Alimento"
+                   FontWeight="Black"
+                   FontSize="28"/>
+        
+        <Separator/>
+        
+        <Grid ColumnDefinitions="*, *">
+            <StackPanel Grid.Column="0">
+                <!--Encabezado-->
+                <StackPanel Orientation="Horizontal" Spacing="15">
+                    <avalonia:MaterialIcon Kind="Image" Width="32"/>
+                    <TextBlock Classes="h3" Text="Imagen"/>
+                </StackPanel>
+                        
+                <TextBlock Text="Imagen principal del producto"/>
+                        
+                <Image Stretch="UniformToFill"
+                       IsVisible="{Binding }"
+                       Source="{Binding }"
+                       Width="100" Height="100"/>
+                        
+                <Border BorderThickness="1" Padding="40" Margin="10"
+                        BorderBrush="Gray" CornerRadius="10"
+                        IsVisible="{Binding }">
+                    <StackPanel HorizontalAlignment="Center">
+                                
+                        <avalonia:MaterialIcon Kind="ImageAdd" Width="40"/>
+                        <TextBlock Text="Sin imagen" TextAlignment="Center"/>
+                        <TextBlock Text="PNG, JPG O WEBP" TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                <Button Command="{Binding }">
+                    <StackPanel Orientation="Horizontal">
+                        <avalonia:MaterialIcon Kind="Upload" />
+                        <TextBlock Text="Seleccionar imagen"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Nombre:"
+                           FontWeight="Black"
+                           FontSize="16"/>
+                <TextBox PlaceholderText="Ej: Taco de carnita asada" 
+                         Background="Black"
+                         Margin="0,0,0,10"
+                         Text="{Binding NuevoAlimento.nombre}"/>
+                
+                <TextBlock Text="Precio:"
+                           FontWeight="Black"
+                           FontSize="16"/>
+                <NumericUpDown Value="3" 
+                               Minimum="0.01"
+                               Maximum="1000"
+                               FormatString="0.00€"
+                               Background="Black"/>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
 </UserControl>

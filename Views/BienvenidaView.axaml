@@ -30,7 +30,7 @@
                                FontWeight="SemiBold"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Spacing="12" Width="520">
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Spacing="10" Width="520">
                     
                     <Image Source="avares://ErciBell/Assets/Bienvenida/queDeseasHacer.png"
                            Stretch="Uniform"
@@ -39,11 +39,31 @@
                            HorizontalAlignment="Center"/>
                     
                     <suki:GlassCard Classes="Accent">
-                        <UniformGrid Columns="2" Rows="2" Margin="5">
-                            <Button Classes="Flat" Background="Purple" Content="Consultar Alimentos" Height="45" Margin="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                            <Button Classes="Flat" Background="Purple" Content="Crear Categoría" Height="45" Margin="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                            <Button Classes="Flat" Background="Purple" Content="Crear Alimento" Height="45" Margin="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                            <Button Classes="Flat" Background="Purple" Content="Crear Menú" Height="45" Margin="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        <UniformGrid Columns="2" Rows="2" Margin="0">
+                            <Button Classes="Flat" Background="Purple" 
+                                    Content="Consultar Alimentos" Height="45" Margin="6" 
+                                    HorizontalAlignment="Stretch" 
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding NavegarCommand}"
+                                    CommandParameter="ConsultarAlimentosView"/>
+                            <Button Classes="Flat" Background="Purple" 
+                                    Content="Crear Categoría" Height="45" Margin="6" 
+                                    HorizontalAlignment="Stretch" 
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding NavegarCommand}"
+                                    CommandParameter="Crear Categoria"/>
+                            <Button Classes="Flat" Background="Purple" 
+                                    Content="Crear Alimento" Height="45" Margin="6" 
+                                    HorizontalAlignment="Stretch" 
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding NavegarCommand}"
+                                    CommandParameter="Crear Alimento"/>
+                            <Button Classes="Flat" Background="Purple" 
+                                    Content="Crear Menú" Height="45" Margin="6" 
+                                    HorizontalAlignment="Stretch" 
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding NavegarCommand}"
+                                    CommandParameter="Crear Menu"/>
                         </UniformGrid>
                     </suki:GlassCard>
                 </StackPanel>

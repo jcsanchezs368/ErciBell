@@ -2,7 +2,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:ErciBell.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ErciBell.Views.CrearMenuView">
-    <TextBlock Text="Crear menú" />
+             x:Class="ErciBell.Views.CrearMenuView"
+             x:DataType="viewModels:CrearMenuViewModel">
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill"/>
+    </UserControl.Background>
+    
+    <StackPanel Spacing="10" Margin="20">
+        
+        <TextBlock Text="Crear Menú"
+                   FontWeight="Black"
+                   FontSize="28"/>
+        
+        <Separator/>
+        
+        <TextBlock Text="Nombre:"
+                   FontWeight="Black"
+                   FontSize="16"/>
+        <TextBox PlaceholderText="Ej: Tacos de carne XXL" 
+                 Background="Black"
+                 Margin="0,0,0,10"
+                 Text="{Binding MenuCreado.nombre}"/>
+        
+        <TextBlock Text="Disponibilidad:"
+                   FontWeight="Black"
+                   FontSize="16"/>
+        <CheckBox Content="Disponible"
+                  Background="Black"
+                  IsChecked="{Binding MenuCreado.disponible}"/>
+        
+        <Button Content="CREAR MENÚ"
+                Background="Green"
+                Command="{Binding CrearMenuCommand}"/>
+    </StackPanel>
 </UserControl>
