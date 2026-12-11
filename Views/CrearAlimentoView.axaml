@@ -33,19 +33,20 @@
                 <Image Stretch="UniformToFill"
                        IsVisible="{Binding }"
                        Source="{Binding }"
-                       Width="100" Height="100"/>
+                       Width="50" Height="50"/>
                         
-                <Border BorderThickness="1" Padding="40" Margin="10"
+                <Border BorderThickness="1" Margin="10"
                         BorderBrush="Gray" CornerRadius="10"
                         IsVisible="{Binding }">
                     <StackPanel HorizontalAlignment="Center">
                                 
-                        <avalonia:MaterialIcon Kind="ImageAdd" Width="40"/>
+                        <avalonia:MaterialIcon Kind="ImageAdd"/>
                         <TextBlock Text="Sin imagen" TextAlignment="Center"/>
-                        <TextBlock Text="PNG, JPG O WEBP" TextAlignment="Center"/>
+                        <TextBlock Text="PNG, JPG O WEBP" TextAlignment="Center"
+                                   Height="60"/>
                     </StackPanel>
                 </Border>
-                <Button Command="{Binding }">
+                <Button Margin="10">
                     <StackPanel Orientation="Horizontal">
                         <avalonia:MaterialIcon Kind="Upload" />
                         <TextBlock Text="Seleccionar imagen"/>
@@ -69,7 +70,24 @@
                                Minimum="0.01"
                                Maximum="1000"
                                FormatString="0.00€"
+                               Margin="0,0,0,10"
                                Background="Black"/>
+                
+                <TextBlock Text="Categoría:"
+                           FontWeight="Black"
+                           FontSize="16"/>
+                <ComboBox ItemsSource="{Binding Categorias}"
+                          SelectedItem="{Binding CategoriaSeleccionada}"
+                          Background="Black"
+                          Margin="0,0,0,10"/>
+                
+                <TextBlock Text="Menú:"
+                           FontWeight="Black"
+                           FontSize="16"/>
+                <ComboBox ItemsSource="{Binding Menus}"
+                          SelectedItem="{Binding MenuSeleccionado}"
+                          Background="Black"
+                          Margin="0,0,0,10"/>
             </StackPanel>
         </Grid>
     </StackPanel>

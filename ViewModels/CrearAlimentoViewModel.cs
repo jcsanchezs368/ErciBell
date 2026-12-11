@@ -1,4 +1,8 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+using Avalonia.Collections;
+using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ControlAlmacen.Services;
 using ErciBell.Models;
@@ -10,6 +14,15 @@ public partial class CrearAlimentoViewModel : ViewModelBase
 {
     private NavigationService _navigationService;
     [ObservableProperty] private Alimento _nuevoAlimento;
+    
+    private ObservableCollection<string> Categorias { get; } = new();
+    private ObservableCollection<string> Menus { get; } = new();
+
+    [ObservableProperty] private string? _categoriaSeleccionada;
+    [ObservableProperty] private string? _menuSeleccionado;
+    [ObservableProperty] private Bitmap? _imagenSeleccionada;
+
+    [RelayCommand] private async Task SeleccionarImagen() { /* StorageProvider.OpenFilePickerAsync */ }
     
     public CrearAlimentoViewModel(NavigationService navigationService)
     {
