@@ -1,7 +1,7 @@
 # ErciBell
 ErciBell es una aplicación de escritorio destinada a gestionar los alimentos, menús y categorías ofertadas por la taquería ErciBell.
 
-Esta aplicación combina tecnologías de Avalonia y SukiUI (para el apartado visual de la aplicación), CSharp (para la funcionalidad y conexión entre todas las tecnologías), N8N (para comunicar la aplicación con la base de datos) y PostgreSQL (la base de datos de la aplicación),
+Esta aplicación combina tecnologías de Avalonia y SukiUI (para el apartado visual de la aplicación), CSharp (para la funcionalidad y conexión entre todas las tecnologías), N8N (para comunicar la aplicación con la base de datos), PostgreSQL (la base de datos de la aplicación), y Dropbox (para la gestión de las imágenes de los alimentos).
 
 ## 1. Menú principal. 🪟
 Menú principal de la aplicación con cuatro botones que dirigen a las cuatro vistas principales de la aplicación.
