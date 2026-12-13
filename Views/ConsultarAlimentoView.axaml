@@ -28,7 +28,6 @@
             Identifier="EditarAlimentoDialog" CloseOnClickAway="False" Grid.Column="0" Grid.Row="0">
             <dialogHostAvalonia:DialogHost.DialogContent/>
 
-            <!-- Grid en lugar de StackPanel: limita la altura y permite el scroll de la lista -->
             <Grid RowDefinitions="*,Auto">
 
                 <ListBox Grid.Row="0" Classes="listaAlimentos"
