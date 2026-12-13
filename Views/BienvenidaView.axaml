@@ -2,7 +2,69 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:viewModels="clr-namespace:ErciBell.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ErciBell.Views.BienvenidaView">
-    <TextBlock Text="Bienvenida" />
+             x:Class="ErciBell.Views.BienvenidaView"
+             x:DataType="viewModels:BienvenidaViewModel"
+             Classes="pagina">
+    
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill"/>
+    </UserControl.Background>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <suki:GlassCard Classes="panel">
+            <StackPanel Classes="contenido">
+
+                <Image Classes="logo" Source="avares://ErciBell/Assets/ercibell-logo.png"/>
+                <TextBlock Classes="titulo" Text="¡Bienvenido al portal de ErciBell!"/>
+                <Image Classes="encabezado" Source="avares://ErciBell/Assets/Bienvenida/queDeseasHacer.png"/>
+
+                <UniformGrid Classes="menu" Columns="2" Rows="2">
+                    <Button Classes="tarjeta" Command="{Binding NavegarCommand}"
+                            CommandParameter="Consultar Alimentos">
+                        <StackPanel Spacing="8">
+                            <Border Classes="icono">
+                                <PathIcon Data="{StaticResource IconoBuscar}"/>
+                            </Border>
+                            <TextBlock Classes="nombre" Text="Consultar Alimentos"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Classes="tarjeta" Command="{Binding NavegarCommand}"
+                            CommandParameter="Crear Categoria">
+                        <StackPanel Spacing="8">
+                            <Border Classes="icono">
+                                <PathIcon Data="{StaticResource IconoCategoria}"/>
+                            </Border>
+                            <TextBlock Classes="nombre" Text="Crear Categoría"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Classes="tarjeta" Command="{Binding NavegarCommand}"
+                            CommandParameter="Crear Alimento">
+                        <StackPanel Spacing="8">
+                            <Border Classes="icono">
+                                <PathIcon Data="{StaticResource IconoAlimento}"/>
+                            </Border>
+                            <TextBlock Classes="nombre" Text="Crear Alimento"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Classes="tarjeta" Command="{Binding NavegarCommand}"
+                            CommandParameter="Crear Menu">
+                        <StackPanel Spacing="8">
+                            <Border Classes="icono">
+                                <PathIcon Data="{StaticResource IconoMenu}"/>
+                            </Border>
+                            <TextBlock Classes="nombre" Text="Crear Menú"/>
+                        </StackPanel>
+                    </Button>
+                </UniformGrid>
+
+            </StackPanel>
+        </suki:GlassCard>
+    </ScrollViewer>
 </UserControl>

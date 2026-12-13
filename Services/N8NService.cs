@@ -50,7 +50,14 @@ public class N8NService
     {
         using HttpClient cliente = new();
         var respuesta = await cliente.DeleteAsync(url+"/alimento/eliminar?uidalimento=" + uidalimento);
+    }
 
+    public async Task EditarAlimento(Guid uidalimento)
+    {
+        using HttpClient cliente = new();
+        var respuesta = await cliente.DeleteAsync(url+"/alimento/editar?uidalimento=" + uidalimento);
+        
+       
     }
     
     public async Task<Guid> InsertarAlimento(Alimento alimento)
@@ -67,12 +74,16 @@ public class N8NService
     {
         using HttpClient cliente = new();
         var respuesta = await cliente.PostAsJsonAsync(url+"/categoria/insertar", categoria);
+        respuesta.EnsureSuccessStatusCode();
+        var json = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
     }
     
     public async Task InsertarMenu(Menu menu)
     {
         using HttpClient cliente = new();
         var respuesta = await cliente.PostAsJsonAsync(url+"/menu/insertar", menu);
+        respuesta.EnsureSuccessStatusCode();
+        var json = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
     }
     
     public async Task EnviarImagen(IStorageFile imagen, Guid uidalimento)
@@ -92,7 +103,6 @@ public class N8NService
         var respuesta = await cliente.DeleteAsync(url+"/imagen/eliminar?uidalimento=" + uidalimento + "&nombre="+nombre);
 
     }
-    
     
 
     public async Task EnviarImagenes(IReadOnlyList<IStorageFile> imagenes, Guid uidalimento)

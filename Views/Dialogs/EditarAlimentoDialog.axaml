@@ -9,45 +9,54 @@
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="800"
              x:Class="ErciBell.Dialogs.EditarAlimentoDialog"
              x:DataType="viewModels:ConsultarAlimentoViewModel"
-             Width="650"
-             >
-    
+             Classes="dialogo"
+             Width="650">
+
     <Design.DataContext>
         <viewModels:ConsultarAlimentoViewModel/>
     </Design.DataContext>
-    
-    <StackPanel Margin="20">
-        <TextBlock Text="Nombre" FontWeight="Bold"/>
-        <TextBox Text="{Binding AlimentoSeleccionado.Nombre}" />
-        <TextBlock Margin="0, 20,0,0" Text="Descripcion" FontWeight="Bold"/>
-        <TextBox Text="{Binding AlimentoSeleccionado.Descripcion}" />
-        <TextBlock Margin="0, 20,0,0" Text="Categoría" FontWeight="Bold"/>
-        <ComboBox ItemsSource="{Binding ListaCategorias}" SelectedItem="{Binding AlimentoSeleccionado.Categoria}"/>
-        <TextBlock Margin="0, 20,0,0" Text="Menú" FontWeight="Bold"/>
-        <ComboBox ItemsSource="{Binding ListaMenus}" SelectedItem="{Binding AlimentoSeleccionado.Menu}"/>
-        <TextBlock Margin="0, 20,0,0" Text="Precio" FontWeight="Bold"/>
-        <TextBox Text="{Binding AlimentoSeleccionado.Precio}" />
-        <TextBlock Margin="0, 20,0,0" Text="imagenes" FontWeight="Bold"/>
+
+    <StackPanel Classes="formulario" Margin="28">
+        <TextBlock Foreground="Lime"
+                   Text="Alimento actualizado correctamente"
+                   IsVisible="{Binding CorrectoMostrar}" />
+
+        <TextBlock Foreground="Red"
+                   Text="{Binding ErrorMensaje}"
+                   IsVisible="{Binding ErrorMostrar}" />
         
-        <Grid ColumnDefinitions="*,*" RowDefinitions="*,*">
+        <TextBlock Classes="titulo" Text="Editar alimento"/>
+        <TextBlock Classes="etiqueta" Text="Nombre"/>
+        <TextBox Text="{Binding AlimentoSeleccionado.Nombre}" />
+        <TextBlock Classes="etiqueta" Text="Descripción"/>
+        <TextBox Text="{Binding AlimentoSeleccionado.Descripcion}" />
+        <TextBlock Classes="etiqueta" Text="Categoría"/>
+        <ComboBox ItemsSource="{Binding ListaCategorias}" SelectedItem="{Binding AlimentoSeleccionado.Categoria}"/>
+        <TextBlock Classes="etiqueta" Text="Menú"/>
+        <ComboBox ItemsSource="{Binding ListaMenus}" SelectedItem="{Binding AlimentoSeleccionado.Menu}"/>
+        <TextBlock Classes="etiqueta" Text="Precio"/>
+        <NumericUpDown Value="{Binding AlimentoSeleccionado.Precio}" Minimum="0.01" Maximum="1000" FormatString="0.00€" />
+        <TextBlock Classes="etiqueta" Text="Imágenes"/>
+
+        <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" Margin="0,0,0,16">
             <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Left">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Height="200" Width="35" Padding="0" Command="{Binding ImagenAnteriorSubirCommand}">
-                        <avalonia:MaterialIcon Kind="ArrowLeft" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Classes="flecha" Command="{Binding ImagenAnteriorSubirCommand}">
+                        <avalonia:MaterialIcon Kind="ChevronLeft" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Button>
-                    <suki:GlassCard Grid.Row="0" Grid.Column="0" Width="200" Height="200">
+                    <suki:GlassCard Classes="visor" Grid.Row="0" Grid.Column="0">
                         <Interaction.Behaviors>
                             <EventTriggerBehavior EventName="Tapped">
                                 <InvokeCommandAction Command="{Binding SeleccionarImagenesCommand}"/>
                             </EventTriggerBehavior>
                         </Interaction.Behaviors>
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                            
-                            <StackPanel IsVisible="{Binding MostrarIconoImagenesSubir}">
-                                <avalonia:MaterialIcon Kind="ImageAdd" Width="100" Height="50" />
-                                <TextBlock TextAlignment="Center" Text="Subir imagenes" />
+
+                            <StackPanel IsVisible="{Binding MostrarIconoImagenesSubir}" Spacing="6">
+                                <avalonia:MaterialIcon Kind="ImageAdd" />
+                                <TextBlock TextAlignment="Center" Text="Elegir imágenes" />
                             </StackPanel>
-                            
+
                             <Carousel ItemsSource="{Binding ListaImagenesSubir}" SelectedIndex="{Binding IndiceImagenesSubir}">
                                 <Carousel.PageTransition>
                                     <CrossFade Duration="0:00:00.300" />
@@ -58,29 +67,29 @@
                                     </DataTemplate>
                                 </Carousel.ItemTemplate>
                             </Carousel>
-                            
+
                         </StackPanel>
                     </suki:GlassCard>
-                    <Button Height="200" Width="35" Padding="0" Command="{Binding SiguienteImagenSubirCommand}">
-                        <avalonia:MaterialIcon Kind="ArrowRight" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Button Classes="flecha" Command="{Binding SiguienteImagenSubirCommand}">
+                        <avalonia:MaterialIcon Kind="ChevronRight" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Button>
                 </StackPanel>
-                <Button Content="Subir imagenes" Command="{Binding SubirImagenesCommand}" Margin="0, 15"/>
+                <Button Classes="secundario" Content="Subir imágenes" Command="{Binding SubirImagenesCommand}" Margin="0,15,0,0"/>
             </StackPanel>
-            
+
             <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right">
-                <StackPanel Orientation="Horizontal">
-                    <Button Height="200" Width="35" Padding="0" Command="{Binding ImagenAnteriorCommand}">
-                        <avalonia:MaterialIcon Kind="ArrowLeft" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Classes="flecha" Command="{Binding ImagenAnteriorCommand}">
+                        <avalonia:MaterialIcon Kind="ChevronLeft" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Button>
-                    
-                    <suki:GlassCard Grid.Row="0" Grid.Column="0" Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                    <suki:GlassCard Classes="visor" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <StackPanel IsVisible="{Binding MostrarIconoImagenes}">
-                                <avalonia:MaterialIcon Kind="Image" Width="100" Height="50" />
-                                <TextBlock TextAlignment="Center" Text="Sin imagenes" />
+                            <StackPanel IsVisible="{Binding MostrarIconoImagenes}" Spacing="6">
+                                <avalonia:MaterialIcon Kind="Image" />
+                                <TextBlock TextAlignment="Center" Text="Sin imágenes" />
                             </StackPanel>
-                            
+
                             <Carousel ItemsSource="{Binding ListaImagenesAlimento}" SelectedIndex="{Binding IndiceImagen}">
                                 <Carousel.PageTransition>
                                     <CrossFade Duration="0:00:00.300" />
@@ -93,20 +102,19 @@
                             </Carousel>
                         </StackPanel>
                     </suki:GlassCard>
-                    
-                    <Button Height="200" Width="35" Padding="0" Command="{Binding SiguienteImagenCommand}">
-                        <avalonia:MaterialIcon Kind="ArrowRight" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                    <Button Classes="flecha" Command="{Binding SiguienteImagenCommand}">
+                        <avalonia:MaterialIcon Kind="ChevronRight" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Button>
-                    
+
                 </StackPanel>
-                <Button Content="Borrar imagen" Margin="0, 15" Command="{Binding EliminarImagenCommand}"/>
+                <Button Classes="peligro" Content="Borrar imagen" Margin="0,15,0,0" Command="{Binding EliminarImagenCommand}"/>
             </StackPanel>
         </Grid>
         
-        <Button Content="Editar Alimento" Command="{Binding EditarAlimentoCommand}"/>
-        <Button Content="Eliminar Alimento" Command="{Binding EliminarAlimentoCommand}"/>
+        <Button Classes="primario accion" Content="Editar alimento" Command="{Binding EditarAlimentoCommand}"/>
+        <Button Classes="peligro accion" Content="Eliminar alimento" Command="{Binding EliminarAlimentoCommand}"/>
+        <Button Classes="secundario accion" Content="Volver" Command="{Binding CerrarEditarAlimentoDialogCommand}"/>
 
-        <Button Content="Volver"  Command="{Binding CerrarEditarAlimentoDialogCommand}"/>
-        
     </StackPanel>
 </UserControl>

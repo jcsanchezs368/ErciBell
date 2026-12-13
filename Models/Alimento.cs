@@ -17,8 +17,9 @@ public partial class Alimento : ObservableObject
     public int IdCategoria { get; set; }
     [JsonPropertyName("id_menu")]
     public int IdMenu { get; set; }
-    public Categoria Categoria { get; set; }
-    public Menu Menu { get; set; }
+
+    [ObservableProperty] public Categoria _categoria;
+    [ObservableProperty] public Menu _menu;
     public AvaloniaList<string> UrlImagenes { get; set; }
     [ObservableProperty] public Bitmap _imagen;
     public Alimento()

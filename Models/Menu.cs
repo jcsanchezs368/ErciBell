@@ -10,19 +10,6 @@ public class Menu
     {
         
     }
-    
-    public Menu(int id, string nombre, bool disponible)
-    {
-        Id = id;
-        Nombre = nombre;
-        Disponible = disponible;
-    }
-    
-    public Menu(string nombre, bool disponible)
-    {
-        Nombre = nombre;
-        Disponible = disponible;
-    }
 
     override public string ToString()
     {

@@ -13,8 +13,9 @@ public partial class MainViewModel : ViewModelBase
     {
         NavigationService.ListaVistas.Add(new BienvenidaViewModel(NavigationService));
         NavigationService.ListaVistas.Add(new ConsultarAlimentoViewModel(NavigationService, N8NService));
-        NavigationService.ListaVistas.Add(new CrearCategoriaViewModel(NavigationService, N8NService));
-        NavigationService.ListaVistas.Add(new CrearMenuViewModel(NavigationService, N8NService));
+        NavigationService.ListaVistas.Add(new CrearCategoriaViewModel(NavigationService));
+        NavigationService.ListaVistas.Add(new CrearMenuViewModel(NavigationService));
+        NavigationService.ListaVistas.Add(new CrearAlimentoViewModel(NavigationService));
         NavigationService.Navegar("Inicio");
     }
 }

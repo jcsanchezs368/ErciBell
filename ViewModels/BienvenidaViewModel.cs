@@ -1,4 +1,6 @@
 ﻿using Avalonia.Controls;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using ControlAlmacen.Services;
 using Material.Icons;
 
@@ -13,5 +15,11 @@ public partial class BienvenidaViewModel : ViewModelBase
         Titulo = "Inicio";
         Icono = MaterialIconKind.Home;
         _navigationService = navigationService;
+    }
+
+    [RelayCommand]
+    public void Navegar(string pagina)
+    {
+        _navigationService.Navegar(pagina);
     }
 }

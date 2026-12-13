@@ -8,40 +8,67 @@
              xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ErciBell.Views.ConsultarAlimentoView"
-             x:DataType="viewModels:ConsultarAlimentoViewModel">
-    
+             x:DataType="viewModels:ConsultarAlimentoViewModel"
+             Classes="pagina">
+
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill"/>
+    </UserControl.Background>
+
     <Interaction.Behaviors>
         <EventTrigger EventName="Loaded">
             <InvokeCommandAction Command="{Binding CargarAlimentosCommand}" />
         </EventTrigger>
     </Interaction.Behaviors>
-    
-    <Grid ShowGridLines="True" ColumnDefinitions="*" RowDefinitions="*">
-        <dialogHostAvalonia:DialogHost 
-            ZIndex="10"
-            Identifier="EditarAlimentoDialog" CloseOnClickAway="False" Grid.Column="0" Grid.Row="0">
-            <dialogHostAvalonia:DialogHost.DialogContent/>
-            <ListBox ItemsSource="{Binding ListaAlimentos}" SelectedItem="{Binding AlimentoSeleccionado}">
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="DoubleTapped">
-                        <InvokeCommandAction Command="{Binding AbrirEditarAlimentoDialogCommand}"/>
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <suki:GlassCard>
-                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto">
-                                <Image Stretch="UniformToFill" Source="{Binding Imagen}" Grid.Column="0" Width="150" Height="150" Margin="0 0 15 0" />
-                                <StackPanel Grid.Column="1">
-                                    <TextBlock Text="{Binding Nombre}" FontWeight="Heavy" FontSize="25" />
-                                    <TextBlock Text="{Binding Descripcion}" FontSize="16" />
-                                    <TextBlock Text="{Binding Precio, StringFormat='{}{0} €'}" FontSize="20" />
-                                </StackPanel>
-                            </Grid>
-                        </suki:GlassCard>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </dialogHostAvalonia:DialogHost>
+
+    <Grid ColumnDefinitions="*" RowDefinitions="*">
+            <dialogHostAvalonia:DialogHost
+                ZIndex="10"
+                Identifier="EditarAlimentoDialog" CloseOnClickAway="False" Grid.Column="0" Grid.Row="0">
+                <dialogHostAvalonia:DialogHost.DialogContent/>
+                <StackPanel>
+                <ListBox Classes="listaAlimentos" ItemsSource="{Binding ListaAlimentos}" SelectedItem="{Binding AlimentoSeleccionado}">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="DoubleTapped">
+                            <InvokeCommandAction Command="{Binding AbrirEditarAlimentoDialogCommand}"/>
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <suki:GlassCard Classes="alimento">
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto">
+                                    <Border Classes="miniatura" Grid.Column="0">
+                                        <Image Stretch="UniformToFill" Source="{Binding Imagen}" />
+                                    </Border>
+                                    <StackPanel Classes="datos" Grid.Column="1">
+                                        <TextBlock Classes="alimentoNombre" Text="{Binding Nombre}" />
+                                        <TextBlock Classes="alimentoDescripcion" Text="{Binding Descripcion}" />
+                                        <TextBlock Classes="alimentoPrecio" Text="{Binding Precio, StringFormat='{}{0} €'}" />
+                                        
+                                        <StackPanel Orientation="Horizontal" Spacing="24" Margin="0,4,0,0">
+                                            <CheckBox Classes="dato" Content="Vegano"
+                                                      IsChecked="{Binding Categoria.EsVegano, Mode=OneWay}"
+                                                      IsEnabled="False"/>
+                                            <CheckBox Classes="dato" Content="Tiene gluten"
+                                                      IsChecked="{Binding Categoria.TieneGluten, Mode=OneWay}"
+                                                      IsEnabled="False"/>
+                                            <CheckBox Classes="dato" Content="Disponible"
+                                                      IsChecked="{Binding Menu.Disponible}"
+                                                      IsEnabled="False"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </suki:GlassCard>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button BorderThickness="0" Background="#261440" Width="300" Content="Volver" Command="{Binding NavegarInicioCommand}"/>
+                </StackPanel>
+            </dialogHostAvalonia:DialogHost>
+
+            
+        
+        
     </Grid>
 </UserControl>

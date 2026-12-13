@@ -8,8 +8,12 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ErciBell.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="ErciBell">
+        Icon="/Assets/ercibell-logo.png"
+        Title="ErciBell"
+        WindowState="Maximized"
+        MinHeight="1080"
+        MinWidth="1200"
+        >
     
         <Design.DataContext>
                 <vm:MainViewModel />

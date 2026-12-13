@@ -33,6 +33,9 @@ public partial class ConsultarAlimentoViewModel : ViewModelBase
     [ObservableProperty] private AvaloniaList<Bitmap> _listaImagenesAlimento = new();
     [ObservableProperty] private bool _mostrarIconoImagenesSubir = true;
     
+    [ObservableProperty] private bool _correctoMostrar;
+    [ObservableProperty] private bool _errorMostrar;
+    [ObservableProperty] private string _errorMensaje = string.Empty;
     
     private FilePickerService _filePickerService = new();
     
@@ -156,6 +159,8 @@ public partial class ConsultarAlimentoViewModel : ViewModelBase
         MostrarIconoImagenesSubir = true;
         IndiceImagenesSubir = 0;
         IndiceImagen = 0;
+        ErrorMensaje = string.Empty;
+        CorrectoMostrar = false;
         await CargarAlimentos();
     }
     
@@ -209,7 +214,50 @@ public partial class ConsultarAlimentoViewModel : ViewModelBase
     {
         AlimentoSeleccionado.IdMenu = AlimentoSeleccionado.Menu.Id;
         AlimentoSeleccionado.IdCategoria = AlimentoSeleccionado.Categoria.Id;
-        await _n8nService.EditarAlimento(AlimentoSeleccionado);
+
+        if (AlimentoSeleccionado.Nombre != string.Empty && AlimentoSeleccionado.Descripcion != string.Empty &&
+            AlimentoSeleccionado.Precio > 0
+            && AlimentoSeleccionado.Menu != null && AlimentoSeleccionado.Categoria != null)
+        {
+            
+            await _n8nService.EditarAlimento(AlimentoSeleccionado);
+            CorrectoMostrar = true;
+            ErrorMostrar = false;
+            ErrorMensaje = string.Empty;
+        }else
+        {
+            ErrorMensaje = "ERROR. Campos incorrectos: ";
+            if (AlimentoSeleccionado.Nombre == string.Empty)
+            {
+                ErrorMensaje += "Nombre |";
+            }
+
+            if (AlimentoSeleccionado.Descripcion == string.Empty)
+            {
+                ErrorMensaje += "Descripción |";
+            }
+            
+            if (AlimentoSeleccionado.Precio <= 0)
+            {
+                ErrorMensaje += "Precio |";
+            }
+            
+            if (AlimentoSeleccionado.Menu == null)
+            {
+                ErrorMensaje += "Menú |";
+            }
+            
+            if (AlimentoSeleccionado.Categoria == null)
+            {
+                ErrorMensaje += "Categoría |";
+            }
+            
+            ErrorMostrar = true;
+            CorrectoMostrar = false;
+        }
+        
+        
+        
     }
 
     [RelayCommand]
@@ -225,6 +273,7 @@ public partial class ConsultarAlimentoViewModel : ViewModelBase
         ListaArchivosSubir = [];
         ListaImagenesSubir = [];
         IndiceImagenesSubir = 0;
+        IndiceImagen = 0;
         MostrarIconoImagenesSubir = true;
         await ObtenerImagenesAlimento(AlimentoSeleccionado.Id);
     }
@@ -269,6 +318,12 @@ public partial class ConsultarAlimentoViewModel : ViewModelBase
     {
         await _n8nService.EliminarAlimento(AlimentoSeleccionado.Id);
         await CerrarEditarAlimentoDialog();
+    }
+
+    [RelayCommand]
+    private void NavegarInicio()
+    {
+        _navigationService.Navegar("Inicio");
     }
     
 }
