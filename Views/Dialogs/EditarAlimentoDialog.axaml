@@ -20,9 +20,10 @@
         <TextBlock Text="Nombre" FontWeight="Bold"/>
         <TextBox Text="{Binding AlimentoSeleccionado.Nombre}" />
         <TextBlock Margin="0, 20,0,0" Text="Categoría" FontWeight="Bold"/>
-        <TextBox Text="{Binding AlimentoSeleccionado.Categoria.Nombre}" />
+        <ComboBox ItemsSource="{Binding ListaCategorias}" SelectedItem="{Binding AlimentoSeleccionado.Categoria}"/>
         <TextBlock Margin="0, 20,0,0" Text="Menú" FontWeight="Bold"/>
-        <TextBox Text="{Binding AlimentoSeleccionado.Menu.Nombre}" />
+        <ComboBox ItemsSource="{Binding ListaMenus}" SelectedItem="{Binding AlimentoSeleccionado.Menu}"/>
+
         <TextBlock Margin="0, 20,0,0" Text="Precio" FontWeight="Bold"/>
         <TextBox Text="{Binding AlimentoSeleccionado.Precio}" />
         <TextBlock Margin="0, 20,0,0" Text="imagenes" FontWeight="Bold"/>
@@ -46,7 +47,12 @@
                     
                     <suki:GlassCard Grid.Row="0" Grid.Column="0" Width="200" Height="200">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <avalonia:MaterialIcon Kind="Image" Width="100" Height="50" IsVisible="{Binding MostrarIconoImagenes}"/>
+                            <StackPanel IsVisible="{Binding MostrarIconoImagenes}">
+                                <avalonia:MaterialIcon Kind="Image" Width="100" Height="50" />
+                                <TextBlock TextAlignment="Center" Text="Sin imagenes" />
+                            </StackPanel>
+                            
+                            
                             <Carousel ItemsSource="{Binding AlimentoSeleccionado.UrlImagenes}" SelectedIndex="{Binding IndiceImagen}" SelectedItem="{Binding AlimentoSeleccionado}">
                                 <Carousel.PageTransition>
                                     <CrossFade Duration="0:00:00.300" />
@@ -65,13 +71,11 @@
                     </Button>
                     
                 </StackPanel>
-                <Button Content="Subir imagenes" Margin="0, 15"/>
+                <Button Content="Borrar imagen" Margin="0, 15"/>
             </StackPanel>
         </Grid>
-
-        <Button Content="Borrar imagen"  />
         
-        <Button Content="Editar Alimento" />
+        <Button Content="Editar Alimento" Command="{Binding EditarAlimentoCommand}"/>
         
         
     </StackPanel>

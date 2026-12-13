@@ -10,6 +10,14 @@
              x:Class="ErciBell.Views.ConsultarAlimentoView"
              x:DataType="viewModels:ConsultarAlimentoViewModel">
     
+    <Interaction.Behaviors>
+        <EventTrigger EventName="Loaded">
+            <InvokeCommandAction Command="{Binding CargarAlimentosCommand}" />
+            <InvokeCommandAction Command="{Binding CargarCategoriasCommand}" />
+            <InvokeCommandAction Command="{Binding CargarMenusCommand}" />
+        </EventTrigger>
+    </Interaction.Behaviors>
+    
     <Grid ShowGridLines="True" ColumnDefinitions="*" RowDefinitions="*">
         <dialogHostAvalonia:DialogHost 
             ZIndex="10"

@@ -26,4 +26,9 @@ public class Categoria
         TieneGluten = tieneGluten;
         EsVegano = esVegano;
     }
+
+    public override string ToString()
+    {
+        return Nombre;
+    }
 }

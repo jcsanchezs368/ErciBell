@@ -23,4 +23,9 @@ public class Menu
         Nombre = nombre;
         Disponible = disponible;
     }
+
+    override public string ToString()
+    {
+        return Nombre;
+    }
 }
