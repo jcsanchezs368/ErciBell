@@ -1,39 +1,30 @@
 ﻿using System;
+using System.Text.Json.Serialization;
+using Avalonia.Collections;
+using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ErciBell.Models;
 
-public class Alimento
+public partial class Alimento : ObservableObject
 {
-    private Guid id { get; set; }
-    private string nombre { get; set; }
-    private string descripcion { get; set; }
-    private double precio { get; set; }
-    private Categoria categoria { get; set; }
-    private Menu menu { get; set; }
+    [JsonPropertyName("id")]
+    public Guid Id { get; set; }
+    public string Nombre { get; set; }
+    public string Descripcion { get; set; }
+    public double Precio { get; set; }
+    [JsonPropertyName("id_categoria")]
+    public int IdCategoria { get; set; }
+    [JsonPropertyName("id_menu")]
+    public int IdMenu { get; set; }
 
+    [ObservableProperty] public Categoria _categoria;
+    [ObservableProperty] public Menu _menu;
+    public AvaloniaList<string> UrlImagenes { get; set; }
+    [ObservableProperty] public Bitmap _imagen;
     public Alimento()
     {
         
     }
-    
-    public Alimento(Guid id, string nombre, string descripcion, double precio, Categoria categoria, Menu menu)
-    {
-        this.id = id;
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.precio = precio;
-        this.categoria = categoria;
-        this.menu = menu;
-    }
-    
-    public Alimento(string nombre, string descripcion, double precio, Categoria categoria, Menu menu)
-    {
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.precio = precio;
-        this.categoria = categoria;
-        this.menu = menu;
-    }
-    
     
 }

@@ -1,29 +1,24 @@
-﻿namespace ErciBell.Models;
+﻿using System.Text.Json.Serialization;
+using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace ErciBell.Models;
 
 public class Categoria
 {
-    private int id { get; set; }
-    private string nombre { get; set; }
-    private bool tieneGluten { get; set; }
-    private bool esVegano { get; set; }
+    public int Id { get; set; }
+    public string Nombre { get; set; }
+    [JsonPropertyName("tiene_gluten")]
+    public bool TieneGluten { get; set; }
+    [JsonPropertyName("es_vegano")]
+    public bool EsVegano { get; set; }
 
     public Categoria()
     {
         
     }
-    
-    public Categoria(int  id, string nombre, bool tieneGluten, bool esVegano)
+
+    public override string ToString()
     {
-        this.id = id;
-        this.nombre = nombre;
-        this.tieneGluten = tieneGluten;
-        this.esVegano = esVegano;
-    }
-    
-    public Categoria(string nombre, bool tieneGluten, bool esVegano)
-    {
-        this.nombre = nombre;
-        this.tieneGluten = tieneGluten;
-        this.esVegano = esVegano;
+        return Nombre;
     }
 }

@@ -2,7 +2,44 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:viewModels="clr-namespace:ErciBell.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ErciBell.Views.CrearMenuView">
-    <TextBlock Text="Crear menú" />
+             x:Class="ErciBell.Views.CrearMenuView"
+             x:DataType="viewModels:CrearMenuViewModel"
+             Classes="pagina">
+    
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill"/>
+    </UserControl.Background>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <suki:GlassCard Classes="panel estrecho">
+            <StackPanel Classes="formulario">
+
+                <TextBlock Classes="titulo" Text="Crear menú"/>
+                
+                <TextBlock Foreground="Lime"
+                           Text="Menú insertado correctamente"
+                           IsVisible="{Binding CorrectoMostrar}"/>
+                
+                <TextBlock Foreground="Red"
+                           Text="{Binding ErrorMensaje}"
+                           IsVisible="{Binding ErrorMostrar}"/>
+
+                <TextBlock Classes="etiqueta" Text="Nombre"/>
+                <TextBox PlaceholderText="Ej: Tacos de carne XXL"
+                         Text="{Binding NuevoMenu.Nombre}"/>
+
+                <TextBlock Classes="etiqueta" Text="Disponibilidad"/>
+                <CheckBox Content="Disponible"
+                          IsChecked="{Binding NuevoMenu.Disponible}"/>
+
+                <Button Classes="primario" Content="Crear menú"
+                        Command="{Binding CrearMenuCommand}"/>
+                <Button BorderThickness="0" Background="#261440" HorizontalAlignment="Stretch" Content="Volver" Command="{Binding NavegarInicioCommand}"/>
+            </StackPanel>
+        </suki:GlassCard>
+    </ScrollViewer>
 </UserControl>

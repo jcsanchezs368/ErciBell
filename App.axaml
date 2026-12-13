@@ -16,6 +16,7 @@
         <FluentTheme />
         <suki:SukiTheme ThemeColor="Blue" />
         <dialogHostAvalonia:DialogHostStyles />
+        <StyleInclude Source="avares://ErciBell/Styles/EstilosErciBell.axaml" />
         <StyleInclude Source="avares://AsyncImageLoader.Avalonia/AdvancedImage.axaml"/>
         <avalonia:MaterialIconStyles/>
     </Application.Styles>

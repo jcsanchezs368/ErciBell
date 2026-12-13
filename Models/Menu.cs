@@ -2,25 +2,17 @@
 
 public class Menu
 {
-    private int id { get; set; }
-    private string nombre { get; set; }
-    private bool disponible { get; set; }
+    public int Id { get; set; }
+    public string Nombre { get; set; }
+    public bool Disponible { get; set; }
 
     public Menu()
     {
         
     }
-    
-    public Menu(int id, string nombre, bool disponible)
+
+    override public string ToString()
     {
-        this.id = id;
-        this.nombre = nombre;
-        this.disponible = disponible;
-    }
-    
-    public Menu(string nombre, bool disponible)
-    {
-        this.nombre = nombre;
-        this.disponible = disponible;
+        return Nombre;
     }
 }

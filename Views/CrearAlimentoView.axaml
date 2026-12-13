@@ -1,0 +1,113 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:viewModels="clr-namespace:ErciBell.ViewModels"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ErciBell.Views.CrearAlimentoView"
+             x:DataType="viewModels:CrearAlimentoViewModel"
+             Classes="pagina">
+
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill" />
+    </UserControl.Background>
+
+    <Interaction.Behaviors>
+        <EventTriggerBehavior EventName="Loaded">
+            <InvokeCommandAction Command="{Binding ObtenerComboboxCommand}" />
+        </EventTriggerBehavior>
+    </Interaction.Behaviors>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <suki:GlassCard Classes="panel ancho">
+            <StackPanel Classes="contenido">
+
+                <TextBlock Classes="titulo" Text="Insertar alimento" />
+
+                <TextBlock Foreground="Lime"
+                           Text="Menú insertado correctamente"
+                           IsVisible="{Binding CorrectoMostrar}" />
+
+                <TextBlock Foreground="Red"
+                           Text="{Binding ErrorMensaje}"
+                           IsVisible="{Binding ErrorMostrar}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="28">
+
+                    <!-- Imagen -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Classes="etiqueta" Text="Imagenes" Margin="10" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Button Classes="flecha" Command="{Binding ImagenAnteriorSubirCommand}">
+                                <avalonia:MaterialIcon Kind="ChevronLeft" HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                            </Button>
+                            <suki:GlassCard Classes="visor" Grid.Row="0" Grid.Column="0">
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="Tapped">
+                                        <InvokeCommandAction Command="{Binding SeleccionarImagenesCommand}" />
+                                    </EventTriggerBehavior>
+                                </Interaction.Behaviors>
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                                    <StackPanel IsVisible="{Binding MostrarIconoImagenesSubir}" Spacing="6">
+                                        <avalonia:MaterialIcon Kind="ImageAdd" />
+                                        <TextBlock TextAlignment="Center" Text="Elegir imágenes" />
+                                    </StackPanel>
+
+                                    <Carousel ItemsSource="{Binding ListaImagenesSubir}"
+                                              SelectedIndex="{Binding IndiceImagenesSubir}">
+                                        <Carousel.PageTransition>
+                                            <CrossFade Duration="0:00:00.300" />
+                                        </Carousel.PageTransition>
+                                        <Carousel.ItemTemplate>
+                                            <DataTemplate>
+                                                <Image Stretch="Uniform" Source="{Binding}" />
+                                            </DataTemplate>
+                                        </Carousel.ItemTemplate>
+                                    </Carousel>
+
+                                </StackPanel>
+                            </suki:GlassCard>
+                            <Button Classes="flecha" Command="{Binding SiguienteImagenSubirCommand}">
+                                <avalonia:MaterialIcon Kind="ChevronRight" HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+
+
+                    <!-- Datos -->
+                    <StackPanel Grid.Column="1" Classes="formulario">
+                        <TextBlock Classes="etiqueta" Text="Nombre" />
+                        <TextBox PlaceholderText="Ej: Taco de carnita asada"
+                                 Text="{Binding NuevoAlimento.Nombre}" />
+
+                        <TextBlock Classes="etiqueta" Text="Descripcion" />
+                        <TextBox Text="{Binding NuevoAlimento.Descripcion}" />
+
+                        <TextBlock Classes="etiqueta" Text="Precio" />
+                        <NumericUpDown Value="{Binding NuevoAlimento.Precio}" Minimum="0.01" Maximum="1000"
+                                       FormatString="0.00€" />
+
+                        <TextBlock Classes="etiqueta" Text="Categoría" />
+                        <ComboBox ItemsSource="{Binding ListaCategorias}"
+                                  SelectedItem="{Binding NuevoAlimento.Categoria}" />
+
+                        <TextBlock Classes="etiqueta" Text="Menú" />
+                        <ComboBox ItemsSource="{Binding ListaMenus}"
+                                  SelectedItem="{Binding NuevoAlimento.Menu}" />
+
+                        <Button Classes="primario" Content="Crear Alimento"
+                                Command="{Binding CrearAlimentoCommand}" />
+                    </StackPanel>
+                </Grid>
+                <Button BorderThickness="0" Background="#261440" HorizontalAlignment="Stretch" Content="Volver"
+                        Command="{Binding NavegarInicioCommand}" />
+            </StackPanel>
+        </suki:GlassCard>
+    </ScrollViewer>
+</UserControl>
