@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -23,12 +23,18 @@
     </Interaction.Behaviors>
 
     <Grid ColumnDefinitions="*" RowDefinitions="*">
-            <dialogHostAvalonia:DialogHost
-                ZIndex="10"
-                Identifier="EditarAlimentoDialog" CloseOnClickAway="False" Grid.Column="0" Grid.Row="0">
-                <dialogHostAvalonia:DialogHost.DialogContent/>
-                <StackPanel>
-                <ListBox Classes="listaAlimentos" ItemsSource="{Binding ListaAlimentos}" SelectedItem="{Binding AlimentoSeleccionado}">
+        <dialogHostAvalonia:DialogHost
+            ZIndex="10"
+            Identifier="EditarAlimentoDialog" CloseOnClickAway="False" Grid.Column="0" Grid.Row="0">
+            <dialogHostAvalonia:DialogHost.DialogContent/>
+
+            <!-- Grid en lugar de StackPanel: limita la altura y permite el scroll de la lista -->
+            <Grid RowDefinitions="*,Auto">
+
+                <ListBox Grid.Row="0" Classes="listaAlimentos"
+                         ItemsSource="{Binding ListaAlimentos}"
+                         SelectedItem="{Binding AlimentoSeleccionado}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="DoubleTapped">
                             <InvokeCommandAction Command="{Binding AbrirEditarAlimentoDialogCommand}"/>
@@ -45,7 +51,7 @@
                                         <TextBlock Classes="alimentoNombre" Text="{Binding Nombre}" />
                                         <TextBlock Classes="alimentoDescripcion" Text="{Binding Descripcion}" />
                                         <TextBlock Classes="alimentoPrecio" Text="{Binding Precio, StringFormat='{}{0} €'}" />
-                                        
+
                                         <StackPanel Orientation="Horizontal" Spacing="24" Margin="0,4,0,0">
                                             <CheckBox Classes="dato" Content="Vegano"
                                                       IsChecked="{Binding Categoria.EsVegano, Mode=OneWay}"
@@ -54,7 +60,7 @@
                                                       IsChecked="{Binding Categoria.TieneGluten, Mode=OneWay}"
                                                       IsEnabled="False"/>
                                             <CheckBox Classes="dato" Content="Disponible"
-                                                      IsChecked="{Binding Menu.Disponible}"
+                                                      IsChecked="{Binding Menu.Disponible, Mode=OneWay}"
                                                       IsEnabled="False"/>
                                         </StackPanel>
                                     </StackPanel>
@@ -63,12 +69,11 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <Button BorderThickness="0" Background="#261440" Width="300" Content="Volver" Command="{Binding NavegarInicioCommand}"/>
-                </StackPanel>
-            </dialogHostAvalonia:DialogHost>
 
-            
-        
-        
+                <Button Grid.Row="1" BorderThickness="0" Background="#261440" Width="300"
+                        Margin="0,0,0,24" HorizontalAlignment="Center"
+                        Content="Volver" Command="{Binding NavegarInicioCommand}"/>
+            </Grid>
+        </dialogHostAvalonia:DialogHost>
     </Grid>
 </UserControl>
