@@ -1,0 +1,97 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:viewModels="clr-namespace:ErciBell.ViewModels"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ErciBell.Views.CrearAlimentoView"
+             x:DataType="viewModels:CrearAlimentoViewModel"
+             Classes="pagina">
+
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill"/>
+    </UserControl.Background>
+    
+    <Interaction.Behaviors>
+        <EventTriggerBehavior EventName="Loaded">
+            <InvokeCommandAction Command="{Binding ObtenerComboboxCommand}"/>
+        </EventTriggerBehavior>
+    </Interaction.Behaviors>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <suki:GlassCard Classes="panel ancho">
+            <StackPanel Classes="contenido">
+
+                <TextBlock Classes="titulo" Text="Insertar alimento"/>
+                
+                <TextBlock Foreground="Lime"
+                           Text="Menú insertado correctamente"
+                           IsVisible="{Binding CorrectoMostrar}"/>
+                
+                <TextBlock Foreground="Red"
+                           Text="{Binding ErrorMensaje}"
+                           IsVisible="{Binding ErrorMostrar}"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="28">
+
+                    <!-- Imagen -->
+                    <StackPanel Grid.Column="0" Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <avalonia:MaterialIcon Kind="Image" Width="24" Height="24"
+                                                   Foreground="{DynamicResource ErciAcento}"/>
+                            <TextBlock Classes="subtitulo" Text="Imagen"/>
+                        </StackPanel>
+
+                        <TextBlock Classes="etiqueta" Text="Imagen principal del producto"/>
+
+                        <Border Classes="zona">
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <avalonia:MaterialIcon Kind="ImageAdd" Width="40" Height="40"
+                                                       HorizontalAlignment="Center"
+                                                       Foreground="{DynamicResource ErciAcento}"/>
+                                <TextBlock Text="Sin imagen" TextAlignment="Center"/>
+                                <TextBlock Classes="etiqueta" Text="PNG, JPG o WEBP"
+                                           TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Classes="secundario"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <avalonia:MaterialIcon Kind="Upload"/>
+                                <TextBlock Text="Seleccionar imagen"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Datos -->
+                    <StackPanel Grid.Column="1" Classes="formulario">
+                        <TextBlock Classes="etiqueta" Text="Nombre"/>
+                        <TextBox PlaceholderText="Ej: Taco de carnita asada"
+                                 Text="{Binding NuevoAlimento.Nombre}"/>
+
+                        <TextBlock Classes="etiqueta" Text="Precio"/>
+                        <NumericUpDown Value="3" Minimum="0.01" Maximum="1000"
+                                       FormatString="0.00€"/>
+
+                        <TextBlock Classes="etiqueta" Text="Categoría"/>
+                        <ComboBox ItemsSource="{Binding ListaCategorias}"
+                                  SelectedItem="{Binding NuevoAlimento.Categoria}"/>
+
+                        <TextBlock Classes="etiqueta" Text="Menú"/>
+                        <ComboBox ItemsSource="{Binding ListaMenus}"
+                                  SelectedItem="{Binding NuevoAlimento.Menu}"/>
+                        
+                        <Button Classes="primario" Content="Crear Alimento"
+                                Command="{Binding CrearAlimentoCommand}"/>
+                    </StackPanel>
+                </Grid>
+
+            </StackPanel>
+        </suki:GlassCard>
+    </ScrollViewer>
+</UserControl>

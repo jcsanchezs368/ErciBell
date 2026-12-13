@@ -1,0 +1,48 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:viewModels="clr-namespace:ErciBell.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ErciBell.Views.CrearCategoriaView"
+             x:DataType="viewModels:CrearCategoriaViewModel"
+             Classes="pagina">
+
+    <UserControl.Background>
+        <ImageBrush Source="avares://ErciBell/Assets/ercibell-bg.png"
+                    Stretch="Fill"/>
+    </UserControl.Background>
+    
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        
+        <suki:GlassCard Classes="panel estrecho">
+            <StackPanel Classes="formulario">
+
+                <TextBlock Classes="titulo" Text="Crear categoría"/>
+                
+                <TextBlock Foreground="Lime"
+                           Text="Categoría insertada correctamente"
+                           IsVisible="{Binding CorrectoMostrar}"/>
+                
+                <TextBlock Foreground="Red"
+                           Text="{Binding ErrorMensaje}"
+                           IsVisible="{Binding ErrorMostrar}"/>
+
+                <TextBlock Classes="etiqueta" Text="Nombre"/>
+                <TextBox PlaceholderText="Ej: Tacos"
+                         Text="{Binding NuevaCategoria.Nombre}"/>
+
+                <TextBlock Classes="etiqueta" Text="Especificaciones"/>
+                <CheckBox Content="Tiene gluten"
+                          IsChecked="{Binding NuevaCategoria.TieneGluten}"/>
+                <CheckBox Content="Es vegano"
+                          IsChecked="{Binding NuevaCategoria.EsVegano}"/>
+
+                <Button Classes="primario" Content="Crear categoría"
+                        Command="{Binding CrearCategoriaCommand}"/>
+
+            </StackPanel>
+        </suki:GlassCard>
+    </ScrollViewer>
+</UserControl>
