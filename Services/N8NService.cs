@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -7,6 +8,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Collections;
+using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using ErciBell.Models;
 
@@ -44,12 +46,11 @@ public class N8NService
        
     }
     
-    public async Task EditarAlimento(Guid uidalimento)
+    public async Task EliminarAlimento(Guid uidalimento)
     {
         using HttpClient cliente = new();
-        var respuesta = await cliente.DeleteAsync(url+"/alimento/editar?uidalimento=" + uidalimento);
-        
-       
+        var respuesta = await cliente.DeleteAsync(url+"/alimento/eliminar?uidalimento=" + uidalimento);
+
     }
     
     public async Task<Guid> InsertarAlimento(Alimento alimento)
@@ -62,24 +63,16 @@ public class N8NService
         return Guid.Parse(uidproducto);
     }
     
-    public async Task<Guid> InsertarCategoría(Categoria categoria)
+    public async Task InsertarCategoría(Categoria categoria)
     {
         using HttpClient cliente = new();
         var respuesta = await cliente.PostAsJsonAsync(url+"/categoria/insertar", categoria);
-        respuesta.EnsureSuccessStatusCode();
-        var json = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
-        string uidproducto = json.GetProperty("id").GetString();
-        return Guid.Parse(uidproducto);
     }
     
-    public async Task<Guid> InsertarMenu(Menu menu)
+    public async Task InsertarMenu(Menu menu)
     {
         using HttpClient cliente = new();
         var respuesta = await cliente.PostAsJsonAsync(url+"/menu/insertar", menu);
-        respuesta.EnsureSuccessStatusCode();
-        var json = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
-        string uidproducto = json.GetProperty("id").GetString();
-        return Guid.Parse(uidproducto);
     }
     
     public async Task EnviarImagen(IStorageFile imagen, Guid uidalimento)
@@ -90,8 +83,17 @@ public class N8NService
         var archivo  = new StreamContent(stream);
         archivo.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
         contenido.Add(archivo, "imagen", imagen.Name);
-        await cliente.PostAsync(url+"/imagenes/?uidalimento="+uidalimento, contenido);
+        await cliente.PostAsync(url+"/imagen/insertar?uidalimento="+uidalimento, contenido);
     }
+    
+    public async Task EliminarImagen(Guid uidalimento, string nombre)
+    {
+        using HttpClient cliente = new();
+        var respuesta = await cliente.DeleteAsync(url+"/imagen/eliminar?uidalimento=" + uidalimento + "&nombre="+nombre);
+
+    }
+    
+    
 
     public async Task EnviarImagenes(IReadOnlyList<IStorageFile> imagenes, Guid uidalimento)
     {
@@ -101,18 +103,54 @@ public class N8NService
         }
     }
 
+    public async Task<Bitmap> ObtenerImagen(string urlImagen, Guid uidalimento)
+    {
+        using HttpClient cliente = new();
+
+        byte[] datos = await cliente.GetByteArrayAsync(urlImagen);
+
+        using MemoryStream stream = new(datos);
+        stream.Position = 0;
+
+        return new Bitmap(stream);
+        
+    }
+
     public async Task<AvaloniaList<string>> ObtenerListaImagenes(Guid uidalimento)
     {
         using HttpClient cliente = new();
-        var listJson = await cliente.GetFromJsonAsync<JsonElement>(url+"/imagen/lista/?uidproducto="+uidalimento);
-        var elementos = listJson.EnumerateArray().ToArray();
-        AvaloniaList<string> listaUrlImagenes = new();
-        foreach (var elemento in elementos)
+        try
         {
-            string urlImagen = url + "/imagen?uidalimento="+uidalimento +"&nombre="+  elemento.GetProperty("name").GetString();
-            listaUrlImagenes.Add(urlImagen);
+            var listJson = await cliente.GetFromJsonAsync<JsonElement>(url+"/imagen/listar/?uidalimento="+uidalimento);
+            var elementos = listJson.EnumerateArray().ToArray();
+            AvaloniaList<string> listaUrlImagenes = new();
+            foreach (var elemento in elementos)
+            {
+                string urlImagen = url + "/imagen/descargar?uidalimento="+uidalimento +"&nombre="+elemento.GetProperty("name").GetString();
+                listaUrlImagenes.Add(urlImagen);
+            }
+            return  listaUrlImagenes;
         }
-        return listaUrlImagenes;
+        catch (Exception e)
+        {
+            Console.WriteLine("El alimento con uid: " + uidalimento + " no tiene imágenes");
+
+        }
+        return null;
+    }
+    
+    public async Task<Bitmap> ObtenerImagenDefault(Guid uidalimento)
+    {
+        using HttpClient cliente = new();
+
+        string urlImagen = url + "/imagen/default?uidalimento=" + uidalimento;
+
+        byte[] datos = await cliente.GetByteArrayAsync(urlImagen);
+
+        using MemoryStream stream = new(datos);
+        stream.Position = 0;
+
+        return new Bitmap(stream);
     }
     
 }

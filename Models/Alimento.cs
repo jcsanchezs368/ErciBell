@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Text.Json.Serialization;
 using Avalonia.Collections;
+using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ErciBell.Models;
 
-public class Alimento
+public partial class Alimento : ObservableObject
 {
     [JsonPropertyName("id")]
     public Guid Id { get; set; }
@@ -18,6 +20,7 @@ public class Alimento
     public Categoria Categoria { get; set; }
     public Menu Menu { get; set; }
     public AvaloniaList<string> UrlImagenes { get; set; }
+    [ObservableProperty] public Bitmap _imagen;
     public Alimento()
     {
         

@@ -13,15 +13,13 @@
     <Interaction.Behaviors>
         <EventTrigger EventName="Loaded">
             <InvokeCommandAction Command="{Binding CargarAlimentosCommand}" />
-            <InvokeCommandAction Command="{Binding CargarCategoriasCommand}" />
-            <InvokeCommandAction Command="{Binding CargarMenusCommand}" />
         </EventTrigger>
     </Interaction.Behaviors>
     
     <Grid ShowGridLines="True" ColumnDefinitions="*" RowDefinitions="*">
         <dialogHostAvalonia:DialogHost 
             ZIndex="10"
-            Identifier="EditarAlimentoDialog" CloseOnClickAway="True" Grid.Column="0" Grid.Row="0">
+            Identifier="EditarAlimentoDialog" CloseOnClickAway="False" Grid.Column="0" Grid.Row="0">
             <dialogHostAvalonia:DialogHost.DialogContent/>
             <ListBox ItemsSource="{Binding ListaAlimentos}" SelectedItem="{Binding AlimentoSeleccionado}">
                 <Interaction.Behaviors>
@@ -33,7 +31,7 @@
                     <DataTemplate>
                         <suki:GlassCard>
                             <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto">
-                                <asyncImageLoader:AdvancedImage Stretch="UniformToFill" Source="https://www.pequerecetas.com/wp-content/uploads/2020/10/tacos-mexicanos.jpg" Grid.Column="0" Width="150" Height="150" Margin="0 0 15 0" />
+                                <Image Stretch="UniformToFill" Source="{Binding Imagen}" Grid.Column="0" Width="150" Height="150" Margin="0 0 15 0" />
                                 <StackPanel Grid.Column="1">
                                     <TextBlock Text="{Binding Nombre}" FontWeight="Heavy" FontSize="25" />
                                     <TextBlock Text="{Binding Descripcion}" FontSize="16" />
